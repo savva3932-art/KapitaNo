@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kapitano</title>
+    <style>
+        :root {
+            --primary-color: #0d4b52;
+            --secondary-color: #0b2d2f;
+            --accent-light: #b8f7ff;
+            --accent-mid: #8ee0e2;
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --neon-glow: 0 0 5px #b8f7ff, 0 0 10px #8ee0e2;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 0;
+            background: linear-gradient(-45deg, #0f1c2d, #1a4f6d, #277b8f, #4ac8d0);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(0deg, transparent 95%, rgba(184, 247, 255, 0.2) 100%),
+                              linear-gradient(90deg, transparent 95%, rgba(184, 247, 255, 0.2) 100%);
+            background-size: 50px 50px;
+            z-index: -2;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            padding: 25px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3), var(--neon-glow);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 80px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+             transform: translateY(-5px);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-light);
+            margin-top: -80px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), 0 0 15px var(--accent-light);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 15px 0 5px;
+            color: white;
+            text-shadow: 0 0 7px var(--accent-mid);
+        }
+
+        .username {
+            opacity: 0.9;
+            margin-bottom: 20px;
+            color: var(--accent-light);
+            font-weight: bold;
+        }
+
+        .description {
+            margin-top: 10px;
+            font-size: 16px;
+            opacity: 0.9;
+            color: white;
+            padding: 0 15px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .link-btn {
+            background: var(--primary-color);
+            color: var(--accent-light);
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--accent-light);
+            letter-spacing: 1px;
+        }
+
+        .link-btn:hover {
+            background: #0a383d;
+            box-shadow: 0 0 15px var(--accent-light), 0 0 25px var(--accent-mid);
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 14px;
+            opacity: 0.8;
+            color: var(--accent-light);
+            text-shadow: 0 0 3px var(--secondary-color);
+        }
+
+        /* --- адаптивность --- */
+
+        @media (max-width: 600px) {
+            body {
+                
+                overflow-y: hidden; 
+                
+                padding: 40px 0; 
+               
+                align-items: center; 
+            }
+
+            .card {
+                
+                width: 80%; 
+                margin-top: 0; 
+                padding: 20px;
+                border-radius: 15px; 
+            }
+
+            .avatar {
+                margin-top: -70px; 
+                width: 100px;
+                height: 100px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .links {
+                gap: 10px; 
+                margin-top: 20px;
+            }
+
+            .link-btn {
+                padding: 12px 15px; 
+                font-size: 16px;
+            }
+
+            .neon-grid {
+                background-size: 30px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neon-grid"></div>
+
+    <div class="card">
+        <img class="avatar" src="avatar.jpg" alt="avatar" />
+
+        <h1>Guardian of Light</h1>
+        <div class="username">@opponentvoy</div>
+
+        <p class="description">
+            kill bill / evian. 
+        </p>
+
+        <div class="links">
+            <a href="https://t.me/yaLORDeckiy" class="link-btn">Telegram</a>
+            <a href="#" class="link-btn">Discord @opponenttvoy</a>
+            <a href="https://forum.majestic-rp.ru/members/memwal1k.272475/" class="link-btn">Majestic Profile (Forum)</a>
+        </div>
+
+        <footer>
+            by kapitano
+        </footer>
+    </div>
+</body>
+</html>
